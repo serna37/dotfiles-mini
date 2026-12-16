@@ -10,12 +10,9 @@ Plug 'sheerun/vim-polyglot'
 Plug 'bronson/vim-trailing-whitespace'
 Plug 'airblade/vim-gitgutter'
 Plug 'junegunn/fzf'
-Plug 'neoclide/coc.nvim', {'branch': 'release'}
+Plug 'junegunn/fzf.vim'
 cal plug#end()
-
 let g:airline#extensions#tabline#enabled = 1
-let g:airline_powerline_fonts = 1
-
 let g:coc_global_extensions = [
 \ 'coc-explorer',
 \ 'coc-fzf-preview',
@@ -32,16 +29,5 @@ let g:coc_global_extensions = [
 "\ 'coc-go',
 "\ 'coc-java',
 \ ]
-nnoremap <silent><Space>e :CocCommand explorer --width 30<CR>
-nnoremap <silent><Space>f :cal execute('CocCommand fzf-preview.'.(system('git rev-parse --is-inside-work-tree') =~ 'fatal'?'DirectoryFiles':'ProjectFiles'))<CR>
-nnoremap <silent><Space>d <Plug>(coc-definition)
-nnoremap <silent><Space>r <Plug>(coc-references)
-nnoremap <silent><Space>R <Plug>(coc-rename)
-nnoremap <silent><Space>F <Plug>(coc-format)
-nnoremap <silent><Space>, <Plug>(coc-diagnostic-next)
-nnoremap <silent><Space>. <Plug>(coc-diagnostic-prev)
-nnoremap <silent><Space>? :cal CocAction('doHover')<CR>
-nnoremap <silent><Space>l :<C-u>w<CR>:e!<CR>:echo 'Reload Buffer'<CR><Esc>
-inoremap <silent><expr><C-j> coc#pum#visible() ? coc#pum#next(1) : '<C-j>'
-inoremap <silent><expr><C-k> coc#pum#visible() ? coc#pum#prev(1) : '<C-k>'
-inoremap <silent><expr><CR> coc#pum#visible() ? coc#pum#confirm() : pumvisible() ? '<C-y>' : '<CR>'
+"nnoremap <silent><Space>e :CocCommand explorer --width 30<CR>
+nnoremap <silent><Space>f :cal execute((system('git rev-parse --is-inside-work-tree')=~'fatal'?'Files':'GFiles'))<CR>
