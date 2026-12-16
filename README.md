@@ -5,5 +5,5 @@ vim-plugとvimrcを入れるだけ。設定もプラグインも検索閲覧系�
 
 ```sh
 alias l='eza -abghHliS --git'
-curl -fSsLo https://raw.githubusercontent.com/serna37/dotfiles-mini/main/init.sh
+curl -fSsL https://raw.githubusercontent.com/serna37/dotfiles-mini/main/init.sh | sh
 ```
