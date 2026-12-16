@@ -3,7 +3,7 @@ cal plug#begin()
 Plug 'easymotion/vim-easymotion'
 Plug 'unblevable/quick-scope'
 Plug 'rhysd/clever-f.vim'
-Plug 'comfortable-motion.vim'
+Plug 'yuttie/comfortable-motion.vim'
 Plug 'haya14busa/vim-asterisk'
 Plug 'junegunn/fzf'
 Plug 'junegunn/fzf.vim'
