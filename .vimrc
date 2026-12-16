@@ -2,10 +2,11 @@ set fileformat=unix fileencoding=utf8 noswapfile nobackup noundofile hidden auto
 cal plug#begin()
 Plug 'junegunn/fzf'
 Plug 'junegunn/fzf.vim'
-Plug 'jiangmiao/auto-pairs'
 Plug 'sheerun/vim-polyglot'
 cal plug#end()
 nnoremap <silent><Tab> 5j
 nnoremap <silent><S-Tab> 5k
 nnoremap <silent><Space>f :cal execute((system('git rev-parse --is-inside-work-tree')=~'fatal'?'Files':'GFiles'))<CR>
+nnoremap <silent><Space>b :Buffers<CR>
+nnoremap <silent><Space>h :History<CR>
 colorscheme habamax
