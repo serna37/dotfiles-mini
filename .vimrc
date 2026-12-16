@@ -2,7 +2,6 @@ set fileformat=unix fileencoding=utf8 noswapfile nobackup noundofile hidden auto
 cal plug#begin()
 Plug 'junegunn/fzf'
 Plug 'junegunn/fzf.vim'
-Plug 'sheerun/vim-polyglot'
 cal plug#end()
 nnoremap <silent><Tab> 5j
 nnoremap <silent><S-Tab> 5k
