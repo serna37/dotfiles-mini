@@ -1,7 +1,7 @@
 # dotfiles-mini
 unkernel向けdotfiles
 
-vim-plugとvimrcを入れるだけ。設定もプラグインも最小限
+vim-plugとvimrcを入れるだけ。設定もプラグインも検索閲覧系のみで最小限。
 
 ```sh
 apt install -y git vim
