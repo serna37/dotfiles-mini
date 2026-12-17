@@ -1,6 +1,6 @@
 echo '🍺git vimを入れる'
 #sudo apk add git vim
-sudo apt install git vim
+sudo apt install -y git vim
 
 echo '🍺llとlのエイリアスを登録'
 echo "alias ll='ls -AFGlihrt --color=auto'" >> ~/.bashrc
