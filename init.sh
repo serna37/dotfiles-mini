@@ -1,4 +1,4 @@
-echo '🍺apt update'
+echo '🍺sudo apt update'
 sudo apt update
 
 echo '🍺ツールcurl tar ca-certificates git vim ezaをinstall'
