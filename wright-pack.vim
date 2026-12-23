@@ -112,8 +112,6 @@ for s:c in s:letters
   exe printf('nn <silent>m%s m%s:<C-u>cal <SID>refresh()<CR>', s:c, s:c)
 endfo
 nn <silent>mm :<C-u>cal <SID>toggle()<CR>
-nn mn ]'
-nn mp ['
 aug mk_sign
   au!
   au BufWinEnter,BufEnter,TextChanged,InsertLeave,CursorHold * cal s:refresh()
