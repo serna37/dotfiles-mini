@@ -128,5 +128,4 @@ nn <silent><Space>m :Marks<CR>
 
 " ##### カラースキーム #####
 " カラースキーム定義を再読み込みするため、スキーム適用は最後に実施
-" デフォルトのカラースキームのうち、一番マシなもの
-colorscheme habamax
+colorscheme habamax " デフォルトのカラースキームのうち、一番マシなもの
