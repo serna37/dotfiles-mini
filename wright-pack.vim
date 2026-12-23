@@ -91,8 +91,8 @@ let TabColor={b->b.bufnr==bufnr('%')?'%#TabLineSel#':'%#TabLine#'}
 let TabName={b->empty(b.name)?'[No Name]':fnamemodify(b.name,':t')}
 " 変更マーク
 let TabMark={b->b.changed?'*':''}
-" タブ1個分: 色、クリック位置、番号、名前、マーク
-let TabItem={_,b->g:TabColor(b).'%'.b.bufnr.'T '.b.bufnr.' '.g:TabName(b).g:TabMark(b).' '}
+" タブ1個分: 色、クリック位置、名前、マーク
+let TabItem={_,b->g:TabColor(b).'%'.b.bufnr.'T '.g:TabName(b).g:TabMark(b).' '}
 " 全バッファを並べる
 let &tal="%!join(map(getbufinfo({'buflisted':1}),g:TabItem),'').'%#TabLineFill#'"
 
