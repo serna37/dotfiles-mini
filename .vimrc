@@ -1,41 +1,33 @@
+" ==================================
+" 基本オプション
+" ==================================
 " ファイル・バッファ・一時ファイル・クリップボード
 set fileformat=unix fileencoding=utf8 noswapfile nobackup noundofile hidden autoread clipboard+=unnamed
-
 " エディタ内の表示（行番号・カーソル・不可視文字・スクロール余白）
 set number relativenumber signcolumn=yes scrolloff=5 cursorline cursorcolumn list listchars=tab:»-,trail:-,eol:↲,extends:»,precedes:«,nbsp:%
-
 " 画面全体の枠・ステータス・ウィンドウ分割表示
 set laststatus=2 showtabline=2 showcmd ruler notitle splitright
-
 " カーソル移動・削除・カッコ対応
 set virtualedit=all whichwrap=b,s,h,l,<,>,[,],~ backspace=indent,eol,start showmatch matchtime=3
-
 " インデント・タブ／スペース
 set autoindent smarttab shiftwidth=4 tabstop=4 expandtab
-
 " コマンドライン補完・入力補完
 set wildmenu wildchar=<Tab> wildmode=full complete=.,w,b,u,U,k,kspell,s,i,d,t completeopt=menuone,noinsert,preview
-
 " 検索・一致表示
 set incsearch hlsearch ignorecase smartcase shortmess-=S
-
 " 通知音・端末描画・正規表現・折りたたみ
 set belloff=all ttyfast regexpengine=0 foldmethod=marker foldlevel=1
-
 " タイトル保持・シンタックス・ファイルタイプ・grep自動ウィンドウ
 let &titleold=getcwd() | syntax on | filetype plugin on | au QuickFixCmdPost *grep* cwindow
-
 " デフォルトのカラースキームのうち、一番マシなもの
 colorscheme habamax
 
 " ==================================
 " 移動系
 " ==================================
-" カーソル移動
+" 行折り返しでも見た目上で1行ずつ移動
 nnoremap j gj
 nnoremap k gk
-inoremap <C-l> <right>
-inoremap <C-h> <left>
 " 行選択
 nnoremap vv ^v$h
 " タブで5行移動
@@ -81,12 +73,10 @@ inoremap {<CR> {}<left><CR><Esc>O
 " ==================================
 " 検索系
 " ==================================
-" 検索
-nnoremap # *N
+" ハイライト/クリア
 au ColorScheme * hi Search cterm=bold ctermfg=16 ctermbg=153
-" ハイライトクリア
 nnoremap <silent><Space>q :<C-u>noh<CR>
-" grep
+" 全ファイルからgrep
 nnoremap <silent><Space>g :<C-u>cal <SID>grep()<CR>
 fu! s:grep()
   let tmp = input('grep> ', expand("<cword>"))
