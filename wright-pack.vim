@@ -71,7 +71,7 @@ ino <expr><BS> (len(getline('.'))>=col('.')&&match(["()", "[]", "{}", "``","''",
 " タブで5行移動
 nn <Tab> 5j|nn <S-Tab> 5k|vn <Tab> 5j|vn <S-Tab> 5k
 " バッファ移動/削除
-nn <C-n> :<C-u>bp<CR>|nn <C-p> :<C-u>bn<CR>|nn <Space>x :<C-u>bd<CR>
+nn <C-n> :bp<CR>|nn <C-p> :bn<CR>|nn <Space>x :<bd<CR>
 " 行選択
 nn vv ^v$h
 " ブロック移動
@@ -79,9 +79,9 @@ nn <silent><C-j> :m+1<CR>|nn <silent><C-k> :m-2<CR>
 vn <silent><C-j> :m '>+1<CR>gv|vn <silent><C-k> :m '<lt>-2<CR>gv
 " 検索マッチハイライト/クリア
 au ColorScheme * hi Search cterm=bold ctermfg=16 ctermbg=153
-nn <silent><Space>q :<C-u>noh<CR>
+nn <silent><Space>q :noh<CR>
 " 全ファイルからgrep（vimgrepコマンドのショートカット）
-nn <silent><Space>g :<C-u>exe "vim /".input('grep> ', expand("<cword>"))."/gj ".(system('git status')=~'fatal'?'** **/.':join(split(system('git ls-files'))))<CR>
+nn <silent><Space>g :exe "vim /".input('grep> ', expand("<cword>"))."/gj ".(system('git status')=~'fatal'?'** **/.':join(split(system('git ls-files'))))<CR>
 " vimのマーク機能を使いやすく。自動文字選定、マークトグル、sign表示
 let s:letters = split('abcdefghijklmnopqrstuvwxyz', '\zs')
 let s:marks = {-> filter(getmarklist(bufnr('%')) + getmarklist(), {_, m -> m.mark =~# "^'\\a$"})}
@@ -90,7 +90,7 @@ for s:c in s:letters
   cal sign_define('mk_'.s:c, #{text: s:c, texthl: 'WarningMsg'})
   exe printf('nn <silent>m%s m%s:<C-u>cal <SID>refresh()<CR>', s:c, s:c)
 endfo
-nn <silent>mm :<C-u>cal <SID>toggle()<CR>
+nn <silent>mm :cal <SID>toggle()<CR>
 aug mk_sign
   au!
   au BufWinEnter,BufEnter,TextChanged,InsertLeave,CursorHold * cal s:refresh()
@@ -113,6 +113,8 @@ fu! s:toggle() abort
   en
   cal s:refresh()
 endf
+" 簡易ファイラ quickfixにgitファイルを列挙
+nn <silent><Space>f :cal setqflist(map(systemlist('git ls-files'), {_, f -> {'filename': f}}))<CR>:copen<CR>
 
 " ##### プラグイン #####
 " fzfでのファイラ
@@ -121,10 +123,6 @@ Plug 'junegunn/fzf'
 Plug 'junegunn/fzf.vim'
 cal plug#end()
 nn <silent><Space>f :cal execute((system('git rev-parse --is-inside-work-tree')=~'fatal'?'Files':'GFiles'))<CR>
-nn <silent><Space>b :Buffers<CR>
-nn <silent><Space>h :History<CR>
-nn <silent><Space>s :BLines<CR>
-nn <silent><Space>m :Marks<CR>
 
 " ##### カラースキーム #####
 " カラースキーム定義を再読み込みするため、スキーム適用は最後に実施
