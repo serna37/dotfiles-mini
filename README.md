@@ -15,3 +15,6 @@ curl -fSsL https://raw.githubusercontent.com/serna37/dotfiles-mini/main/init.sh 
 
 > [!TIP]
 > jsをtampermonkeyに登録することで、unkernel.dev画面上でコピペできる
+
+## 関連
+Mac向けzsh潤沢設定はこちら [serna37/dotfiles](https://github.com/serna37/dotfiles)
