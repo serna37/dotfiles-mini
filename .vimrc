@@ -23,18 +23,13 @@ let &titleold=getcwd() | syntax on | filetype plugin on | au QuickFixCmdPost *gr
 colorscheme habamax
 
 " ==================================
-" 移動系
+" vim基本挙動を改善
 " ==================================
+" 再度開いたとき、閉じた際にいた行に飛ぶ
+au BufRead * if line("'\"")>0&&line("'\"")<=line("$")|exe "norm g`\""|endif
 " 行折り返しでも見た目上で1行ずつ移動
 nn j gj
 nn k gk
-" 行選択
-nn vv ^v$h
-" タブで5行移動
-nn <Tab> 5j
-nn <S-Tab> 5k
-vn <Tab> 5j
-vn <S-Tab> 5k
 " スムーズなスクロール
 nn <silent><C-u> :<C-u>cal <SID>scroll(0, 25)<CR>
 nn <silent><C-u> :<C-d>cal <SID>scroll(1, 25)<CR>
@@ -44,19 +39,6 @@ fu! s:scroll(vector,delta)
   let tid=timer_start(a:delta,{->feedkeys(a:vector?"\<C-e>":"\<C-y>")},{'repeat':-1})
   cal timer_start(600,{->timer_stop(tid)})
 endf
-" バッファ移動/削除
-nn <silent><C-n> :<C-u>bp<CR>
-nn <silent><C-p> :<C-u>bn<CR>
-nn <silent><Space>x :<C-u>bd<CR>
-" 再度開いたとき、閉じた際にいた行に飛ぶ
-au BufRead * if line("'\"")>0&&line("'\"")<=line("$")|exe "norm g`\""|endif
-
-" ==================================
-" 編集系
-" ==================================
-" ブロック移動
-vn <C-j> "zx"zp`[V`]
-vn <C-k> "zx<Up>"zP`[V`]
 " ペア文字
 ino ( ()<left>
 ino [ []<left>
@@ -69,6 +51,24 @@ ino <expr>] getline('.')[col('.')-1] == "]" ? "\<right>" : "]"
 ino <expr>} getline('.')[col('.')-1] == "}" ? "\<right>" : "}"
 ino <expr><BS> (len(getline('.'))>=col('.')&&match(["()", "[]", "{}", "``","''", '""'], getline('.')[col('.')-2:col('.')-1])!=-1)?(col('.')>1?"\<right>\<BS>\<BS>":"\<BS>"):"\<BS>"
 ino {<CR> {}<left><CR><Esc>O
+
+" ==================================
+" 新規の挙動を追加
+" ==================================
+" タブで5行移動
+nn <Tab> 5j
+nn <S-Tab> 5k
+vn <Tab> 5j
+vn <S-Tab> 5k
+" バッファ移動/削除
+nn <silent><C-n> :<C-u>bp<CR>
+nn <silent><C-p> :<C-u>bn<CR>
+nn <silent><Space>x :<C-u>bd<CR>
+" 行選択
+nn vv ^v$h
+" ブロック移動
+vn <C-j> "zx"zp`[V`]
+vn <C-k> "zx<Up>"zP`[V`]
 
 " ==================================
 " 検索系
