@@ -38,8 +38,8 @@ nnoremap <silent><C-d> :<C-u>cal <SID>scroll(1,25)<CR>
 nnoremap <silent><C-b> :<C-u>cal <SID>scroll(0,15)<CR>
 nnoremap <silent><C-f> :<C-u>cal <SID>scroll(1,15)<CR>
 fu! s:scroll(vector,delta)
-    let tid=timer_start(a:delta,{->feedkeys(a:vector?"\<C-e>":"\<C-y>")},{'repeat':-1})
-    cal timer_start(600,{->timer_stop(tid)})
+  let tid=timer_start(a:delta,{->feedkeys(a:vector?"\<C-e>":"\<C-y>")},{'repeat':-1})
+  cal timer_start(600,{->timer_stop(tid)})
 endf
 
 " プラグイン fzfでのファイラ
