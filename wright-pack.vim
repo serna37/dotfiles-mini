@@ -21,6 +21,8 @@ let &titleold=getcwd() | syntax on | filetype plugin on | au QuickFixCmdPost *gr
 
 " ##### 外観 #####
 " ステータスライン
+au ColorScheme * hi StatusLine cterm=NONE ctermfg=252 ctermbg=236
+au ColorScheme * hi StatusLineNC cterm=NONE ctermfg=244 ctermbg=234
 au ColorScheme * hi User1 cterm=bold ctermfg=235 ctermbg=39
 au ColorScheme * hi User2 cterm=bold ctermfg=235 ctermbg=114
 au ColorScheme * hi User3 cterm=bold ctermfg=235 ctermbg=204
@@ -40,8 +42,11 @@ let &stl.='%2* %p%% %l/%L %02v '
 let &stl.='| %{&filetype} | %{empty(&fenc)?&enc:&fenc} | %{get(g:LF,&ff)} %*'
 
 " タブライン
+au ColorScheme * hi TabLine cterm=NONE ctermfg=250 ctermbg=236
+au ColorScheme * hi TabLineSel cterm=bold ctermfg=235 ctermbg=114
+au ColorScheme * hi TabLineFill cterm=NONE ctermfg=236 ctermbg=234
 " 色（現在のバッファかどうか）
-let TabColor={b->b.bufnr==bufnr('%')?'%#TabLineSel#':'%#TabLine#'}
+let TabColor={b->b.bufnr==bufnr('%')?(b.changed?'%#User1#':'%#TabLineSel#'):'%#TabLine#'}
 " ファイル名
 let TabName={b->empty(b.name)?'[No Name]':fnamemodify(b.name,':t')}
 " 変更マーク
