@@ -82,6 +82,8 @@ au ColorScheme * hi Search cterm=bold ctermfg=16 ctermbg=153
 nn <silent><Space>q :noh<CR>
 " 全ファイルからgrep（vimgrepコマンドのショートカット）
 nn <silent><Space>g :exe "vim /".input('grep> ', expand("<cword>"))."/gj ".(system('git status')=~'fatal'?'** **/.':join(split(system('git ls-files'))))<CR>
+" 簡易ファイラ quickfixにgitファイルを列挙
+nn <silent><Space>f :cal setqflist(map(systemlist('git ls-files'), {_, f -> {'filename': f}}))<CR>:copen<CR>
 " vimのマーク機能を使いやすく。自動文字選定、マークトグル、sign表示
 let s:letters = split('abcdefghijklmnopqrstuvwxyz', '\zs')
 let s:marks = {-> filter(getmarklist(bufnr('%')) + getmarklist(), {_, m -> m.mark =~# "^'\\a$"})}
@@ -113,8 +115,10 @@ fu! s:toggle() abort
   en
   cal s:refresh()
 endf
-" 簡易ファイラ quickfixにgitファイルを列挙
-nn <silent><Space>f :cal setqflist(map(systemlist('git ls-files'), {_, f -> {'filename': f}}))<CR>:copen<CR>
+
+" ##### カラースキーム #####
+" カラースキーム定義を再読み込みするため、スキーム適用は最後に実施
+colorscheme habamax " デフォルトのカラースキームのうち、一番マシなもの
 
 " ##### プラグイン #####
 " fzfでのファイラ
@@ -123,7 +127,3 @@ Plug 'junegunn/fzf'
 Plug 'junegunn/fzf.vim'
 cal plug#end()
 nn <silent><Space>f :cal execute((system('git rev-parse --is-inside-work-tree')=~'fatal'?'Files':'GFiles'))<CR>
-
-" ##### カラースキーム #####
-" カラースキーム定義を再読み込みするため、スキーム適用は最後に実施
-colorscheme habamax " デフォルトのカラースキームのうち、一番マシなもの
