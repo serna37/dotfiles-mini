@@ -1,8 +1,17 @@
 # dotfiles-mini
-unkernel向けdotfiles
+unkernel向けに作った、最低限のdotfiles。
 
-vim-plugとvimrcを入れるだけ。設定もプラグインも検索閲覧系のみで最小限。
+## 何を入れるか
+- コマンド `git` `vim`
+- 最低限のエイリアスを`bashrc`に追記
+- `vim-plug`を導入
+- 個人的なvim設定の最小構成`wright-pack.vim`
+- プラグインは`fzf` `fzf.vim`のみ
 
+## インストールコマンド
 ```sh
 curl -fSsL https://raw.githubusercontent.com/serna37/dotfiles-mini/main/init.sh | sh
 ```
+
+> [!TIP]
+> jsをtampermonkeyに登録することで、unkernel.dev画面上でコピペできる
