@@ -26,19 +26,28 @@ colorscheme habamax
 " 移動系
 " ==================================
 " 行折り返しでも見た目上で1行ずつ移動
-nn j gj|nn k gk
+nn j gj
+nn k gk
 " 行選択
 nn vv ^v$h
 " タブで5行移動
-nn <Tab> 5j| nn <S-Tab> 5k| vn <Tab> 5j| vn <S-Tab> 5k
+nn <Tab> 5j
+nn <S-Tab> 5k
+vn <Tab> 5j
+vn <S-Tab> 5k
 " スムーズなスクロール
-for [k,v,d] in [['u',0,25],['d',1,25],['b',0,15],['f',1,15]] | exe 'nn <silent><C-'.k.'> :<C-u>cal <SID>scroll('.v.','.d.')<CR>' | endfor
+nn <silent><C-u> :<C-u>cal <SID>scroll(0, 25)<CR>
+nn <silent><C-u> :<C-d>cal <SID>scroll(1, 25)<CR>
+nn <silent><C-u> :<C-b>cal <SID>scroll(0, 15)<CR>
+nn <silent><C-u> :<C-f>cal <SID>scroll(1, 15)<CR>
 fu! s:scroll(vector,delta)
   let tid=timer_start(a:delta,{->feedkeys(a:vector?"\<C-e>":"\<C-y>")},{'repeat':-1})
   cal timer_start(600,{->timer_stop(tid)})
 endf
 " バッファ移動/削除
-nn <silent><C-n> :<C-u>bp<CR>| nn <silent><C-p> :<C-u>bn<CR>| nn <silent><Space>x :<C-u>bd<CR>
+nn <silent><C-n> :<C-u>bp<CR>
+nn <silent><C-p> :<C-u>bn<CR>
+nn <silent><Space>x :<C-u>bd<CR>
 " 再度開いたとき、閉じた際にいた行に飛ぶ
 au BufRead * if line("'\"")>0&&line("'\"")<=line("$")|exe "norm g`\""|endif
 
@@ -46,7 +55,8 @@ au BufRead * if line("'\"")>0&&line("'\"")<=line("$")|exe "norm g`\""|endif
 " 編集系
 " ==================================
 " ブロック移動
-vn <C-j> "zx"zp`[V`]| vn <C-k> "zx<Up>"zP`[V`]
+vn <C-j> "zx"zp`[V`]
+vn <C-k> "zx<Up>"zP`[V`]
 " ペア文字
 ino ( ()<left>
 ino [ []<left>
