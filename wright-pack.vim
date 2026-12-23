@@ -99,9 +99,6 @@ nn <silent><Space>q :<C-u>noh<CR>
 " 全ファイルからgrep（vimgrepコマンドのショートカット）
 nn <silent><Space>g :<C-u>exe "vim /".input('grep> ', expand("<cword>"))."/gj ".(system('git status')=~'fatal'?'** **/.':join(split(system('git ls-files'))))<CR>
 " vimのマーク機能を使いやすく。自動文字選定、マークトグル、sign表示
-nn mn ]'
-nn mp ['
-nn <silent>mm :<C-u>cal <SID>toggle()<CR>
 let s:letters = split('abcdefghijklmnopqrstuvwxyz', '\zs')
 let s:marks = {-> filter(getmarklist(bufnr('%')) + getmarklist(), {_, m -> m.mark =~# "^'\\a$"})}
 let s:local = {-> filter(s:marks(), {_, m -> m.pos[0] == bufnr('%')})}
@@ -109,6 +106,9 @@ for s:c in s:letters
   cal sign_define('mk_'.s:c, #{text: s:c, texthl: 'WarningMsg'})
   exe printf('nn <silent>m%s m%s:<C-u>cal <SID>refresh()<CR>', s:c, s:c)
 endfo
+nn <silent>mm :<C-u>cal <SID>toggle()<CR>
+nn mn ]'
+nn mp ['
 aug mk_sign
   au!
   au BufWinEnter,BufEnter,TextChanged,InsertLeave,CursorHold * cal s:refresh()
