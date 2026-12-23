@@ -71,7 +71,7 @@ ino <expr><BS> (len(getline('.'))>=col('.')&&match(["()", "[]", "{}", "``","''",
 " タブで5行移動
 nn <Tab> 5j|nn <S-Tab> 5k|vn <Tab> 5j|vn <S-Tab> 5k
 " バッファ移動/削除
-nn <C-n> :bp<CR>|nn <C-p> :bn<CR>|nn <Space>x :<bd<CR>
+nn <C-n> :bp<CR>|nn <C-p> :bn<CR>|nn <Space>x :bd<CR>
 " 行選択
 nn vv ^v$h
 " ブロック移動
