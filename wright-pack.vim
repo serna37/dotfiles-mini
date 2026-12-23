@@ -1,4 +1,4 @@
-" ### 基本オプション ###
+" ##### 基本オプション #####
 " ファイル・バッファ・一時ファイル・クリップボード
 set fileformat=unix fileencoding=utf8 noswapfile nobackup noundofile hidden autoread clipboard+=unnamed
 " エディタ内の表示（行番号・カーソル・不可視文字・スクロール余白）
@@ -18,53 +18,8 @@ set belloff=all ttyfast regexpengine=0 foldmethod=marker foldlevel=1
 " タイトル保持・シンタックス・ファイルタイプ・grep自動ウィンドウ
 let &titleold=getcwd() | syntax on | filetype plugin on | au QuickFixCmdPost *grep* cwindow
 
-" ### vim基本挙動を改善 ###
-" 再度開いたとき、閉じた際にいた行に飛ぶ
-au BufRead * if line("'\"")>0&&line("'\"")<=line("$")|exe "norm g`\""|endif
-" 行折り返しでも見た目上で1行ずつ移動
-nn j gj
-nn k gk
-" スムーズなスクロール
-for [k,e,d] in [['u','y',25],['d','e',25],['b','y',15],['f','e',15]]
-  exe printf('nn <silent><C-%s> :<C-u>cal timer_start(%d,{->feedkeys("\<lt>C-%s>","n")},{"repeat":%d})<CR>',k,d,e,600/d)
-endfor
-" ペア文字を自動追加、ペア文字押したら右に行く、ペア文字自動削除
-ino ( ()<left>
-ino [ []<left>
-ino { {}<left>
-ino <expr>) getline('.')[col('.')-1] == ")" ? "\<right>" : ")"
-ino <expr>] getline('.')[col('.')-1] == "]" ? "\<right>" : "]"
-ino <expr>} getline('.')[col('.')-1] == "}" ? "\<right>" : "}"
-ino {<CR> {}<left><CR><Esc>O
-ino <expr>` getline('.')[col('.')-1] == "`" ? "\<right>" : "``\<left>"
-ino <expr>' getline('.')[col('.')-1] == "'" ? "\<right>" : "''\<left>"
-ino <expr>" getline('.')[col('.')-1] == '"' ? "\<right>" : '""' . "\<left>"
-ino <expr><BS> (len(getline('.'))>=col('.')&&match(["()", "[]", "{}", "``","''", '""'], getline('.')[col('.')-2:col('.')-1])!=-1)?(col('.')>1?"\<right>\<BS>\<BS>":"\<BS>"):"\<BS>"
 
-" ### 新規の挙動を追加 ###
-" タブで5行移動
-nn <Tab> 5j
-nn <S-Tab> 5k
-vn <Tab> 5j
-vn <S-Tab> 5k
-" バッファ移動/削除
-nn <C-n> :<C-u>bp<CR>
-nn <C-p> :<C-u>bn<CR>
-nn <Space>x :<C-u>bd<CR>
-" 行選択
-nn vv ^v$h
-" ブロック移動
-nn <silent><C-j> :m+1<CR>
-nn <silent><C-k> :m-2<CR>
-vn <silent><C-j> :m '>+1<CR>gv
-vn <silent><C-k> :m '<lt>-2<CR>gv
-" 検索マッチハイライト/クリア
-au ColorScheme * hi Search cterm=bold ctermfg=16 ctermbg=153
-nn <silent><Space>q :<C-u>noh<CR>
-" 全ファイルからgrep（vimgrepコマンドのショートカット）
-nn <silent><Space>g :<C-u>exe "vim /".input('grep> ', expand("<cword>"))."/gj ".(system('git status')=~'fatal'?'** **/.':join(split(system('git ls-files'))))<CR>
-
-" ### 外観系 ###
+" ##### 外観 #####
 " ステータスライン
 au ColorScheme * hi User1 cterm=bold ctermfg=235 ctermbg=39
 au ColorScheme * hi User2 cterm=bold ctermfg=235 ctermbg=114
@@ -96,7 +51,90 @@ let TabItem={_,b->g:TabColor(b).'%'.b.bufnr.'T '.g:TabName(b).g:TabMark(b).' '}
 " 全バッファを並べる
 let &tal="%!join(map(getbufinfo({'buflisted':1}),g:TabItem),'').'%#TabLineFill#'"
 
-" ### プラグイン ###
+
+" ##### vim基本挙動を改善 #####
+" 再度開いたとき、閉じた際にいた行に飛ぶ
+au BufRead * if line("'\"")>0&&line("'\"")<=line("$")|exe "norm g`\""|endif
+" 行折り返しでも見た目上で1行ずつ移動
+nn j gj
+nn k gk
+" スムーズなスクロール
+for [k,e,d] in [['u','y',25],['d','e',25],['b','y',15],['f','e',15]]
+  exe printf('nn <silent><C-%s> :<C-u>cal timer_start(%d,{->feedkeys("\<lt>C-%s>","n")},{"repeat":%d})<CR>',k,d,e,600/d)
+endfor
+" ペア文字を自動追加、ペア文字押したら右に行く、ペア文字自動削除
+ino ( ()<left>
+ino [ []<left>
+ino { {}<left>
+ino <expr>) getline('.')[col('.')-1] == ")" ? "\<right>" : ")"
+ino <expr>] getline('.')[col('.')-1] == "]" ? "\<right>" : "]"
+ino <expr>} getline('.')[col('.')-1] == "}" ? "\<right>" : "}"
+ino {<CR> {}<left><CR><Esc>O
+ino <expr>` getline('.')[col('.')-1] == "`" ? "\<right>" : "``\<left>"
+ino <expr>' getline('.')[col('.')-1] == "'" ? "\<right>" : "''\<left>"
+ino <expr>" getline('.')[col('.')-1] == '"' ? "\<right>" : '""' . "\<left>"
+ino <expr><BS> (len(getline('.'))>=col('.')&&match(["()", "[]", "{}", "``","''", '""'], getline('.')[col('.')-2:col('.')-1])!=-1)?(col('.')>1?"\<right>\<BS>\<BS>":"\<BS>"):"\<BS>"
+
+
+" ##### 新規の挙動を追加 #####
+" タブで5行移動
+nn <Tab> 5j
+nn <S-Tab> 5k
+vn <Tab> 5j
+vn <S-Tab> 5k
+" バッファ移動/削除
+nn <C-n> :<C-u>bp<CR>
+nn <C-p> :<C-u>bn<CR>
+nn <Space>x :<C-u>bd<CR>
+" 行選択
+nn vv ^v$h
+" ブロック移動
+nn <silent><C-j> :m+1<CR>
+nn <silent><C-k> :m-2<CR>
+vn <silent><C-j> :m '>+1<CR>gv
+vn <silent><C-k> :m '<lt>-2<CR>gv
+" 検索マッチハイライト/クリア
+au ColorScheme * hi Search cterm=bold ctermfg=16 ctermbg=153
+nn <silent><Space>q :<C-u>noh<CR>
+" 全ファイルからgrep（vimgrepコマンドのショートカット）
+nn <silent><Space>g :<C-u>exe "vim /".input('grep> ', expand("<cword>"))."/gj ".(system('git status')=~'fatal'?'** **/.':join(split(system('git ls-files'))))<CR>
+" vimのマーク機能を使いやすく。自動文字選定、マークトグル、sign表示
+nn mn ]'
+nn mp ['
+nn <silent>mm :<C-u>cal <SID>toggle()<CR>
+let s:letters = split('abcdefghijklmnopqrstuvwxyz', '\zs')
+let s:marks = {-> filter(getmarklist(bufnr('%')) + getmarklist(), {_, m -> m.mark =~# "^'\\a$"})}
+let s:local = {-> filter(s:marks(), {_, m -> m.pos[0] == bufnr('%')})}
+for s:c in s:letters
+  cal sign_define('mk_'.s:c, #{text: s:c, texthl: 'WarningMsg'})
+  exe printf('nn <silent>m%s m%s:<C-u>cal <SID>refresh()<CR>', s:c, s:c)
+endfo
+aug mk_sign
+  au!
+  au BufWinEnter,BufEnter,TextChanged,InsertLeave,CursorHold * cal s:refresh()
+aug END
+fu! s:refresh() abort
+  cal sign_unplace('mk', #{buffer: bufnr('%')})
+  for m in s:local()
+    cal sign_place(0, 'mk', 'mk_'.m.mark[1], m.pos[0], #{lnum: m.pos[1]})
+  endfo
+endf
+fu! s:toggle() abort
+  let here = map(filter(s:local(), {_, m -> m.pos[1] == line('.')}), {_, m -> m.mark[1]})
+  if empty(here)
+    let used = map(s:marks(), {_, m -> m.mark[1]})
+    let free = filter(copy(s:letters), {_, c -> index(used, c) < 0})
+    exe empty(free) ? 'ec "mk: no free mark"' : 'norm! m'.free[0]
+  else
+    exe 'delm' join(here, '')
+    " 削除したマークの復活を防ぐ
+    wv!
+  en
+  cal s:refresh()
+endf
+
+
+" ##### プラグイン #####
 " fzfでのファイラ
 cal plug#begin()
 Plug 'junegunn/fzf'
@@ -105,8 +143,11 @@ cal plug#end()
 nn <silent><Space>f :cal execute((system('git rev-parse --is-inside-work-tree')=~'fatal'?'Files':'GFiles'))<CR>
 nn <silent><Space>b :Buffers<CR>
 nn <silent><Space>h :History<CR>
+nn <silent><Space>s :BLines<CR>
+nn <silent><Space>m :Marks<CR>
 
-" ### カラースキーム ###
+
+" ##### カラースキーム #####
 " カラースキーム定義を再読み込みするため、スキーム適用は最後に実施
 " デフォルトのカラースキームのうち、一番マシなもの
 colorscheme habamax
