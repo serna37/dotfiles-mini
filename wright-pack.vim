@@ -85,6 +85,9 @@ let TabMark={b->b.changed?'*':''} " 変更マーク
 let TabItem={_,b->g:TabColor(b).'%'.b.bufnr.'T '.g:TabName(b).g:TabMark(b).' '} " タブ1個分: 色、クリック位置、名前、マーク
 let &tal="%!join(map(getbufinfo({'buflisted':1}),g:TabItem),'').'%#TabLineFill#'" " 全バッファを並べる
 
+" 色定義を再読み込みするため、スキーム適用を後で実施
+colorscheme habamax " デフォルトのカラースキームのうち、一番マシなもの
+
 " ##### vim基本挙動を改善 #####
 " 再度開いたとき、閉じた際にいた行に飛ぶ
 au BufRead * if line("'\"") > 0 && line("'\"") <= line("$") | exe "norm g`\"" | endif
@@ -133,10 +136,6 @@ nn <silent><C-j> :m+1<CR>
 nn <silent><C-k> :m-2<CR>
 vn <silent><C-j> :m '>+1<CR>gv
 vn <silent><C-k> :m '<lt>-2<CR>gv
-
-" ##### カラースキーム #####
-" カラースキーム定義を再読み込みするため、スキーム適用は最後に実施
-colorscheme habamax " デフォルトのカラースキームのうち、一番マシなもの
 
 " ##### プラグイン #####
 " fzfでのファイラ
