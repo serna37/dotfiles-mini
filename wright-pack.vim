@@ -138,17 +138,23 @@ nn <silent><C-k> :m-2<CR>
 vn <silent><C-j> :m '>+1<CR>gv
 vn <silent><C-k> :m '<lt>-2<CR>gv
 " ファジーファインダ
-if exists('+findfunc') " vim9.1.0831から。findコマンドを定義できるオプション
-  nn <Space>f :find<Space>
-  se findfunc=FuzzyFind
-  fu! FuzzyFind(cmdarg, cmdcomplete) abort " :find に渡すファイル一覧を作る。gitが失敗した場合は、隠しファイルを除いたfindの結果を使う
-    let cmd = 'git -c core.quotePath=false ls-files -co --exclude-standard 2>/dev/null'
-    let cmd ..= ' || find . -name ".?*" -prune -o -type f -print | cut -c3-'
-    let files = systemlist(cmd)
-    retu empty(a:cmdarg) ? files : matchfuzzy(files, a:cmdarg)
-  endf
-  if exists('*wildtrigger') " vim9.1.1576から。動的表示
-    se wim=noselect,full
-    au CmdlineChanged : if getcmdline() =~# '^fin\%[d]\s' | cal wildtrigger() | en
-  en
-en
+nn <Space>f :cal Pick()<CR>
+fu! Pick() abort
+  let cmd = 'git -c core.quotePath=false ls-files -co --exclude-standard 2>/dev/null'
+  let all = systemlist(cmd . ' || find . -name ".?*" -prune -o -type f -print | cut -c3-')
+  let [q, i, path] = ['', 0, '']
+  bo 10new | setl bt=nofile bh=wipe noswf nonu nornu nolist nocuc cul scl=no
+  wh 1
+    let hit = (empty(q) ? all : matchfuzzy(all, q))[:99]
+    sil %d _ | cal setline(1, hit) | cal cursor(i + 1, 1) | redr | ec '> ' . q
+    let c = getcharstr()
+    if c == "\<Esc>" | brea
+    elsei c == "\<CR>" | let path = get(hit, i, '') | brea
+    elsei c == "\<C-n>" || c == "\<Tab>" || c == "\<Down>" | let i = max([0, min([i + 1, len(hit) - 1])])
+    elsei c == "\<C-p>" || c == "\<S-Tab>" || c == "\<Up>" | let i = max([i - 1, 0])
+    el | let [q, i] = [c == "\<BS>" || c == "\<C-h>" ? strcharpart(q, 0, strchars(q) - 1) : q . c, 0]
+    en
+  endw
+  clo
+  if !empty(path) | exe 'e' fnameescape(path) | en
+endf
