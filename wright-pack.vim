@@ -90,7 +90,7 @@ colorscheme habamax " デフォルトのカラースキームのうち、一番�
 
 " ##### vim基本挙動を改善 #####
 " 再度開いたとき、閉じた際にいた行に飛ぶ
-au BufRead * if line("'\"") > 0 && line("'\"") <= line("$") | exe "norm g`\"" | endif
+au BufRead * if line("'\"") > 0 && line("'\"") <= line("$") | exe "norm g`\"" | en
 " 行折り返しでも見た目上で1行ずつ移動
 nn j gj
 nn k gk
@@ -136,11 +136,18 @@ nn <silent><C-j> :m+1<CR>
 nn <silent><C-k> :m-2<CR>
 vn <silent><C-j> :m '>+1<CR>gv
 vn <silent><C-k> :m '<lt>-2<CR>gv
-
-" ##### プラグイン #####
-" fzfでのファイラ
-cal plug#begin()
-Plug 'junegunn/fzf'
-Plug 'junegunn/fzf.vim'
-cal plug#end()
-nn <silent><Space>f :cal execute((system('git rev-parse --is-inside-work-tree')=~'fatal'?'Files':'GFiles'))<CR>
+" ファジーファインダ
+if exists('+findfunc') " vim9.1.0831から。findコマンドを定義できるオプション
+  nn <Space>f :find<Space>
+  se findfunc=FuzzyFind
+  fu! FuzzyFind(cmdarg, cmdcomplete) abort " :find に渡すファイル一覧を作る。gitが失敗した場合は、隠しファイルを除いたfindの結果を使う
+    let cmd = 'git -c core.quotePath=false ls-files -co --exclude-standard 2>/dev/null'
+    let cmd ..= ' || find . -name ".?*" -prune -o -type f -print | cut -c3-'
+    let files = systemlist(cmd)
+    retu empty(a:cmdarg) ? files : matchfuzzy(files, a:cmdarg)
+  endf
+  if exists('*wildtrigger') " vim9.1.1576から。動的表示
+    se wim=noselect,full
+    au CmdlineChanged : if getcmdline() =~# '^fin\%[d]\s' | cal wildtrigger() | en
+  en
+en
