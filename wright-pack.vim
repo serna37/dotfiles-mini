@@ -1,22 +1,60 @@
 " ##### 基本オプション #####
-" ファイル・バッファ・一時ファイル・クリップボード
-set fileformat=unix fileencoding=utf8 noswapfile nobackup noundofile hidden autoread clipboard+=unnamed
-" エディタ内の表示（行番号・カーソル・不可視文字・スクロール余白）
-set number relativenumber signcolumn=yes scrolloff=5 cursorline cursorcolumn list listchars=tab:»-,trail:-,eol:↲,extends:»,precedes:«,nbsp:%
-" 画面全体の枠・ステータス・ウィンドウ分割表示
-set laststatus=2 showtabline=2 showcmd ruler notitle splitright
-" カーソル移動・削除・カッコ対応
-set virtualedit=all whichwrap=b,s,h,l,<,>,[,],~ backspace=indent,eol,start showmatch matchtime=3
-" インデント・タブ／スペース
-set autoindent smarttab shiftwidth=4 tabstop=4 expandtab
-" コマンドライン補完・入力補完
-set wildmenu wildchar=<Tab> wildmode=full complete=.,w,b,u,U,k,kspell,s,i,d,t completeopt=menuone,noinsert,preview
-" 検索・一致表示
-set incsearch hlsearch ignorecase smartcase shortmess-=S
-" 通知音・端末描画・正規表現・折りたたみ
-set belloff=all ttyfast regexpengine=0 foldmethod=marker foldlevel=1
-" タイトル保持・シンタックス・ファイルタイプ・grep自動ウィンドウ
-let &titleold=getcwd() | syntax on | filetype plugin on | au QuickFixCmdPost *grep* cwindow
+" ファイル操作
+set fileformat=unix " 改行コードをLFに固定
+set fileencoding=utf8 " ファイル保存時の文字コードをUTF-8に指定
+set noswapfile " クラッシュ復旧用のスワップファイル(.swp)を作成しない
+set nobackup " 上書き保存前のバックアップファイルを作成しない
+set noundofile " 終了後もUndo履歴を保持するファイルを作成しない
+set hidden " 未保存バッファがあっても保存せずに別バッファへ切り替え可能にする
+set autoread " 外部で変更されたファイルを未編集なら自動再読み込みする
+set clipboard+=unnamed " ヤンク・削除をOSのクリップボード(unnamed側)にも連携する
+
+" 表示設定
+set number " 行番号を絶対値で表示
+set relativenumber " カーソル行からの相対行番号を表示（number併用時は現在行のみ絶対値）
+set signcolumn=yes " サイン列（エラー・Git差分表示用）を常に確保
+set showtabline=2 " タブラインを常に表示
+set laststatus=2 " ステータスラインを常に表示
+set showcmd " 入力中のコマンドを右下に表示
+set ruler " カーソル位置（行,列）を右端に表示
+set cursorline " カーソル行をハイライト表示
+set cursorcolumn " カーソル列をハイライト表示
+set scrolloff=5 " カーソル上下に最低5行のスクロール余白を確保
+set list " タブや改行などの不可視文字を表示
+set listchars=tab:»-,trail:-,eol:↲,extends:»,precedes:«,nbsp:% " list有効時の不可視文字記号を指定
+set notitle " 端末のウィンドウタイトルを書き換えない
+set splitright " 垂直分割(:vsplit)時に新しいウィンドウを右側に開く
+syntax on " シンタックスハイライトを有効化
+filetype plugin on " ファイルタイプ別のプラグインを有効化
+set belloff=all " すべてのビープ音・画面フラッシュを無効化
+
+" 編集設定
+set autoindent " 前の行のインデントを新しい行に引き継ぐ
+set smarttab " 行頭などのTabでshiftwidth基準のインデント操作を行う
+set shiftwidth=4 " 自動インデントやシフト操作（>> / <<）の幅を4に設定
+set tabstop=4 " 画面上でTab文字をスペース4文字分として表示
+set expandtab " Tab入力をスペースに展開する
+set virtualedit=all " 文字が存在しない行末以降などにも仮想的にカーソル移動可能にする
+set whichwrap=b,s,h,l,<,>,[,],~ " 行頭・行末を越えて左右移動できるキーを指定
+set backspace=indent,eol,start " インデント・改行・挿入開始位置を越えてBSで削除可能にする
+set showmatch " 対応するカッコを一瞬ハイライト表示
+set matchtime=3 " 対応カッコのハイライト表示時間（0.1秒単位、3=0.3秒）
+set complete=.,w,b,u,U,k,kspell,s,i,d,t " 挿入モード補完の検索対象ソースを指定
+set completeopt=menuone,noinsert,preview " 補完メニューの表示挙動とプレビュー枠を指定
+
+" コマンドライン補完
+set wildmenu " コマンドライン補完の候補をステータス上部に一覧表示
+set wildchar=<Tab> " コマンドライン補完を開始するキーをTabに設定
+set wildmode=full " 補完候補を順に展開し、完全一致まで進める
+
+" 検索設定
+set incsearch " 検索文字列の入力中にリアルタイムで最初のヒットへ移動
+set hlsearch " 検索一致箇所をすべてハイライト表示
+set ignorecase " 検索時に大文字・小文字を区別しない
+set smartcase " 検索パターンに大文字が含まれる場合のみ大文字・小文字を区別
+set shortmess-=S " 検索ヒット数（[1/10]など）の表示抑制フラグを解除
+au QuickFixCmdPost *grep* cwindow " grep系コマンド完了時に結果があればQuickFixウィンドウを開く
+au ColorScheme * hi Search cterm=bold ctermfg=16 ctermbg=153 " ハイライト色を青に
 
 " ##### 外観 #####
 " ステータスライン
@@ -31,7 +69,7 @@ au ColorScheme * hi StatusGit cterm=bold ctermfg=114 ctermbg=236
 let LF={'dos':'CRLF','unix':'LF','mac':'CR'}
 let MODE={'i':'1* INSERT','n':'2* NORMAL','R':'3* REPLACE','c':'4* COMMAND','t':'4* TERMINAL','v':'5* VISUAL','V':'5* VISUAL',"\<C-v>":'5* VISUAL'}
 let &stl ='%{%"%".get(g:MODE,mode(),"5* SP")%} %* ' " モード
-let &stl.='%#StatusGit#%{system("git rev-parse --abbrev-ref HEAD 2>/dev/null")[:-2]}%{empty(system("git status --porcelain 2>/dev/null"))?"":"*"}%* ' " ブランチ"
+let &stl.='%#StatusGit#%{system("git rev-parse --abbrev-ref HEAD 2>/dev/null")[:-2]}%{empty(system("git status --porcelain 2>/dev/null"))?"":"*"}%* ' " ブランチ
 let &stl.='%<%F%m%r%h%w' " ファイル名と各種フラグ
 let &stl.='%=' " ここから右寄せ
 let &stl.='%2* %p%% %l/%L %02v ' " カーソル位置
@@ -51,13 +89,26 @@ let &tal="%!join(map(getbufinfo({'buflisted':1}),g:TabItem),'').'%#TabLineFill#'
 " 再度開いたとき、閉じた際にいた行に飛ぶ
 au BufRead * if line("'\"") > 0 && line("'\"") <= line("$") | exe "norm g`\"" | endif
 " 行折り返しでも見た目上で1行ずつ移動
-nn j gj|nn k gk
-" スムーズなスクロール
+nn j gj
+nn k gk
+" スムーズなスクロール(C-u C-d C-b C-fをC-e C-yのリピートにする)
 for [k,e,d] in [['u','y',25],['d','e',25],['b','y',15],['f','e',15]]
   exe printf('nn <silent><C-%s> :<C-u>cal timer_start(%d,{->feedkeys("\<lt>C-%s>","n")},{"repeat":%d})<CR>',k,d,e,600/d)
-endfor
+endfo
+" マークのsign表示
+for s:c in split('abcdefghijklmnopqrstuvwxyz', '\zs')
+  cal sign_define('mk_'.s:c, #{text: s:c, texthl: 'WarningMsg'})
+  exe printf('nn <silent>m%s m%s:<C-u>cal <SID>refresh()<CR>', s:c, s:c)
+endfo
+au BufWinEnter,BufEnter,TextChanged,InsertLeave,CursorHold * cal s:refresh()
+fu! s:refresh() abort
+  cal sign_unplace('mk', #{buffer: bufnr('%')}) " 現在バッファについてsignをクリアし、a-zのマークをsign付与しなおす
+  cal map(filter(getmarklist(bufnr('%')), {_,m->m.mark=~#'^''[a-z]$'&&m.pos[1]>0}), {_,m->sign_place(0,'mk','mk_'.m.mark[1],bufnr('%'),#{lnum:m.pos[1]})})
+endf
 " ペア文字を自動追加、ペア文字押したら右に行く、ペア文字自動削除
-ino ( ()<left>|ino [ []<left>|ino { {}<left>
+ino ( ()<left>
+ino [ []<left>
+ino { {}<left>
 ino <expr>) getline('.')[col('.')-1] == ")" ? "\<right>" : ")"
 ino <expr>] getline('.')[col('.')-1] == "]" ? "\<right>" : "]"
 ino <expr>} getline('.')[col('.')-1] == "}" ? "\<right>" : "}"
@@ -68,53 +119,20 @@ ino <expr>" getline('.')[col('.')-1] == '"' ? "\<right>" : '""' . "\<left>"
 ino <expr><BS> (len(getline('.'))>=col('.')&&match(["()", "[]", "{}", "``","''", '""'], getline('.')[col('.')-2:col('.')-1])!=-1)?(col('.')>1?"\<right>\<BS>\<BS>":"\<BS>"):"\<BS>"
 
 " ##### 新規の挙動を追加 #####
-" タブで5行移動
-nn <Tab> 5j|nn <S-Tab> 5k|vn <Tab> 5j|vn <S-Tab> 5k
+" タブで5行カーソル移動
+nn <Tab> 5j
+nn <S-Tab> 5k
+vn <Tab> 5j
+vn <S-Tab> 5k
 " バッファ移動/削除
-nn <C-n> :bp<CR>|nn <C-p> :bn<CR>|nn <Space>x :bd<CR>
-" 行選択
-nn vv ^v$h
-" ブロック移動
-nn <silent><C-j> :m+1<CR>|nn <silent><C-k> :m-2<CR>
-vn <silent><C-j> :m '>+1<CR>gv|vn <silent><C-k> :m '<lt>-2<CR>gv
-" 検索マッチハイライト/クリア
-au ColorScheme * hi Search cterm=bold ctermfg=16 ctermbg=153
-nn <silent><Space>q :noh<CR>
-" 全ファイルからgrep（vimgrepコマンドのショートカット）
-nn <silent><Space>g :exe "vim /".input('grep> ', expand("<cword>"))."/gj ".(system('git status')=~'fatal'?'** **/.':join(split(system('git ls-files'))))<CR>
-" 簡易ファイラ quickfixにgitファイルを列挙
-nn <silent><Space>f :cal setqflist(map(systemlist('git ls-files'), {_, f -> {'filename': f}}))<CR>:copen<CR>
-" vimのマーク機能を使いやすく。自動文字選定、マークトグル、sign表示
-let s:letters = split('abcdefghijklmnopqrstuvwxyz', '\zs')
-let s:marks = {-> filter(getmarklist(bufnr('%')) + getmarklist(), {_, m -> m.mark =~# "^'\\a$"})}
-let s:local = {-> filter(s:marks(), {_, m -> m.pos[0] == bufnr('%')})}
-for s:c in s:letters
-  cal sign_define('mk_'.s:c, #{text: s:c, texthl: 'WarningMsg'})
-  exe printf('nn <silent>m%s m%s:<C-u>cal <SID>refresh()<CR>', s:c, s:c)
-endfo
-nn <silent>mm :cal <SID>toggle()<CR>
-aug mk_sign
-  au!
-  au BufWinEnter,BufEnter,TextChanged,InsertLeave,CursorHold * cal s:refresh()
-aug END
-fu! s:refresh() abort
-  cal sign_unplace('mk', #{buffer: bufnr('%')})
-  for m in s:local()
-    cal sign_place(0, 'mk', 'mk_'.m.mark[1], m.pos[0], #{lnum: m.pos[1]})
-  endfo
-endf
-fu! s:toggle() abort
-  let here = map(filter(s:local(), {_, m -> m.pos[1] == line('.')}), {_, m -> m.mark[1]})
-  if empty(here)
-    let used = map(s:marks(), {_, m -> m.mark[1]})
-    let free = filter(copy(s:letters), {_, c -> index(used, c) < 0})
-    exe empty(free) ? 'ec "mk: no free mark"' : 'norm! m'.free[0]
-  else
-    exe 'delm' join(here, '')
-    wv! " 削除したマークの復活を防ぐ
-  en
-  cal s:refresh()
-endf
+nn <C-n> :bp<CR>
+nn <C-p> :bn<CR>
+nn <Space>x :bd<CR>
+" 行ブロックを移動
+nn <silent><C-j> :m+1<CR>
+nn <silent><C-k> :m-2<CR>
+vn <silent><C-j> :m '>+1<CR>gv
+vn <silent><C-k> :m '<lt>-2<CR>gv
 
 " ##### カラースキーム #####
 " カラースキーム定義を再読み込みするため、スキーム適用は最後に実施
