@@ -43,8 +43,12 @@ se nocp ff=unix fenc=utf8 noswf nobk noudf hid ar cb+=unnamed nu rnu scl=yes sta
 ## 全部入りコピペ
 
 ```sh
+read -rp "apt install -y git vim [y/n]: " ans
+if [[ "$ans" == [yY] ]]; then
 apt install -y git vim
+fi
 cat ~/.bashrc
+echo "~/.bashrcを表示しました"
 read -rp ".bashrcに設定を追記しますか？ [y/n]: " ans
 if [[ "$ans" == [yY] ]]; then
 cat - << "EOF" >> ~/.bashrc
@@ -55,6 +59,7 @@ alias tree-all="pwd;find . | sort | sed '1d;s/^\.//;s/\/\([^/]*\)$/|--\1/;s/\/[^
 EOF
 fi
 cat ~/.vimrc
+echo "~/.vimrcを表示しました"
 read -rp ".vimrcに設定を追記しますか？ [y/n]: " ans
 if [[ "$ans" == [yY] ]]; then
 cat - << "EOVIMF" >> ~/.vimrc
@@ -62,4 +67,5 @@ se nocp ff=unix fenc=utf8 noswf nobk noudf hid ar cb+=unnamed nu rnu scl=yes sta
 EOVIMF
 fi
 exec $SHELL -l
+echo "shellを再起動しました"
 ```
