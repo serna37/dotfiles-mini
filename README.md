@@ -7,8 +7,6 @@ unkernel向けに作った、最低限のdotfiles。
 - コマンド `git` `vim`
 - 最低限のエイリアスを`bashrc`に追記
 - 個人的なvim設定の最小構成`wright-pack.vim`
-- `vim-plug`を導入
-- プラグインは`fzf` `fzf.vim`のみ
 
 ```sh
 curl -fSsL https://raw.githubusercontent.com/serna37/dotfiles-mini/main/init.sh | sh
