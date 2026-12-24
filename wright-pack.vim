@@ -44,6 +44,7 @@ set completeopt=menuone,noinsert,preview " 補完メニューの表示挙動と�
 
 " コマンドライン補完
 set wildmenu " コマンドライン補完の候補をステータス上部に一覧表示
+set wildoptions=pum " 候補をポップアップで縦に表示
 set wildchar=<Tab> " コマンドライン補完を開始するキーをTabに設定
 set wildmode=full " 補完候補を順に展開し、完全一致まで進める
 
